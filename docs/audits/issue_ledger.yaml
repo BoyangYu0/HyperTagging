@@ -19,6 +19,8 @@ allowed_post_audit_paths:
   - docs/audits/archive/2026-08-02_6e46423_production_integrity_correction.md
   - notebooks/index.yaml
 allowed_post_audit_commits:
+  # Keep the dashboard and research archive within phone viewports.
+  - 7f02e669849d111a6ee02af7a5a49a515f9c6cdb
   # Correct highlighting and RST rendering in the reviewed technical guide.
   - 3defe3471903f5b36f26dab7861cd78c9775958d
   # Integrate the reviewed guidance cleanup with the published historical archive.
