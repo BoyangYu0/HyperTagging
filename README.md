@@ -4,7 +4,20 @@ HyperTagging combines detector-input preprocessing, hyperbolic pretraining and
 level-autoregressive full-decay reconstruction. The current data contract is
 `direct-mdst-tree-v4`; historical adapters remain compatibility references.
 
-Start with [AGENTS.md](AGENTS.md) for working rules and
+## Project report · 16 December 2026
+
+No tested model qualified for physical B tagging. In the Phase72 comparison,
+the overlap objective reduced continuum events with a false B from 243 to 160
+out of 8,000. Exact B tags remained at 0/8,000 nominal trials in each arm.
+The December research comparison missed its improvement target on 32 reused
+collisions. Its independent performance remains unmeasured.
+
+- [Full findings, limitations and future experiments](docs/wiki/project_report.rst)
+- [Data production through training, reconstruction and deployment](docs/wiki/pipeline.rst)
+- [Historical studies through CR054](docs/wiki/study_review.rst) and [Generic B studies](docs/wiki/generic_b_review.rst)
+- [Performance dashboard](https://boyangyu0.github.io/HyperTagging/wiki/_generated/status/) and [December aggregate](docs/metrics/generic-b-joint-typed-set-v1.json)
+
+For contributions, start with [AGENTS.md](AGENTS.md) for working rules and
 [the study loop](docs/study_loop.md) for planning, parallel execution, evaluation,
 result tracking and dashboard updates. [Current audit status](docs/audits/current_status.md)
 owns readiness claims; CPU fixtures establish software behavior, not physics performance.

@@ -41,3 +41,17 @@ div.body .status-card h3 { margin: 0 0 .75rem; padding: 0; background: none; fon
   div.documentwrapper { float: none; }
   div.body { padding: 1rem; }
 }
+
+.gain-chart { margin: 1.4rem 0; max-width: 46rem; font-variant-numeric: tabular-nums; }
+.gain-chart figcaption { color: #173c59; font-weight: 650; margin-bottom: .6rem; }
+.gain-chart div { display: grid; grid-template-columns: 9rem 1fr 6rem; align-items: center; gap: .6rem; }
+.gain-chart meter { width: 100%; height: 1.7rem; }
+.gain-chart meter::-webkit-meter-optimum-value { background: #167a85; }
+.gain-chart meter::-moz-meter-bar { background: #167a85; }
+.gain-chart strong { text-align: right; }
+.gain-chart small { display: block; margin-top: .5rem; color: #374c5d; }
+@media (max-width: 600px) {
+  .gain-chart div { grid-template-columns: 1fr auto; gap: 0; }
+  .gain-chart meter { grid-row: 2; grid-column: 1 / -1; }
+  .gain-chart strong { grid-column: 2; }
+}

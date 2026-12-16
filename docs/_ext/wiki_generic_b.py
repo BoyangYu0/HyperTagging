@@ -6,7 +6,10 @@ import json
 
 
 SOURCE = "artifacts/codex/generic_b_dashboard_20261019"
+CLOSEOUT = "generic-b-joint-typed-set-v1.json"
+CLOSEOUT_SHA256 = "54a2520c5dc5621f1f411b64dd84e15eb7d17a330f6fb9587a9c92bd3ea2b230"
 FILES = {
+    CLOSEOUT,
     "generic-b-certified-pairwise-v1.json",
     "generic-b-programme-closeout-v1.json",
     "generic-b-programme-ancestry-diagnostics-v1.json",
@@ -1338,6 +1341,111 @@ def _render_recovered_default_four(value):
     return lines
 
 
-def render(value):
-    lines = ['Earlier Generic-B campaign results', '----------------------------------', '', 'GB001: completed generic-sample static target-contract census (historical). The frozen pool', 'contained 20,000 B and 8,000 continuum collisions. Static accepted membership was 34,819/40,000', 'and recursive topology/PID compatibility was 6,378/40,000. This was not a learned-model evaluation', 'and these counts are not reconstruction efficiency. The needed provenance is unavailable in the census inputs;', 'original-mDST recovery was not assessed. Every learned metric in this census remains UNAVAILABLE.', '', 'GB002: local transfer complete; scientific authentication unresolved is a historical and now-superseded operational snapshot,', 'an as-of snapshot at the reviewed science-loop resumption boundary, not a live job monitor.', 'The transfer established opaque-byte identity only: 0 authenticated, 1 failed and 3,071 unreached.', 'The event-number and source-entry identities were conflated; replacement status was FAILED_REVIEW_REQUIRED.', 'The reviewed Astra/Sol science loop has since resumed; in that snapshot payload decoding and the native baseline remain pending.', 'The prospective two Generic B training sample sizes by two network widths do not constitute execution approval.', '', 'The historical heading Latest learned full reconstruction evaluation — CR054 refers to the earlier diagnostic,', 'not the current GB101 comparison displayed above. Channel coverage included 256 signed retained-channel groups.', 'Retained parton compatibility was 12/758; parton ancestry reconstruction is UNAVAILABLE.', 'The flat accepted 1/256 versus 0/256 comparison is not full reconstruction and did not support promotion.', '', 'Historical quality,source/checkpoint versions,uncertainty,cost,unavailable support and limitations remain', 'in the unchanged versioned downloads and historical study pages. No physical tagging-efficiency claim is implied.', '', ':download:`Reviewed v7 GB001, GB002, CR054 and GB101 aggregates with accumulated H2/H1 adaptations <generic-b-status-summary-v7.json>`.', '', ':download:`Historical v6 aggregate with the cap256 intervention retained with its original bytes <generic-b-status-summary-v6.json>`.', '', ':download:`Historical v5 aggregate with the saved-beam diagnosis retained with its original bytes <generic-b-status-summary-v5.json>`.', '', ':download:`Historical corrected v4 aggregate retained with its original bytes <generic-b-status-summary-v4.json>`.', '', ':download:`Historical v3 aggregate retained with its original bytes <generic-b-status-summary.json>`.', '']
+def render_archive(value):
+    lines = ['Earlier Generic-B campaign results', '----------------------------------', '', 'GB001: completed generic-sample static target-contract census (historical). The frozen pool', 'contained 20,000 B and 8,000 continuum collisions. Static accepted membership was 34,819/40,000', 'and recursive topology/PID compatibility was 6,378/40,000. This was not a learned-model evaluation', 'and these counts are not reconstruction efficiency. The needed provenance is unavailable in the census inputs;', 'original-mDST recovery was not assessed. Every learned metric in this census remains UNAVAILABLE.', '', 'GB002: local transfer complete; scientific authentication unresolved is a historical and now-superseded operational snapshot,', 'an as-of snapshot at the reviewed science-loop resumption boundary, not a live job monitor.', 'The transfer established opaque-byte identity only: 0 authenticated, 1 failed and 3,071 unreached.', 'The event-number and source-entry identities were conflated; replacement status was FAILED_REVIEW_REQUIRED.', 'The reviewed Astra/Sol science loop has since resumed; in that snapshot payload decoding and the native baseline remain pending.', 'The prospective two Generic B training sample sizes by two network widths do not constitute execution approval.', '', 'The historical heading Historical reconstruction evaluation — CR054 refers to the earlier diagnostic,', 'not the current GB101 comparison displayed above. Channel coverage included 256 signed retained-channel groups.', 'Retained parton compatibility was 12/758; parton ancestry reconstruction is UNAVAILABLE.', 'The flat accepted 1/256 versus 0/256 comparison is not full reconstruction and did not support promotion.', '', 'Historical quality,source/checkpoint versions,uncertainty,cost,unavailable support and limitations remain', 'in the unchanged versioned downloads and historical study pages. No physical tagging-efficiency claim is implied.', '', ':download:`Reviewed v7 GB001, GB002, CR054 and GB101 aggregates with accumulated H2/H1 adaptations <generic-b-status-summary-v7.json>`.', '', ':download:`Historical v6 aggregate with the cap256 intervention retained with its original bytes <generic-b-status-summary-v6.json>`.', '', ':download:`Historical v5 aggregate with the saved-beam diagnosis retained with its original bytes <generic-b-status-summary-v5.json>`.', '', ':download:`Historical corrected v4 aggregate retained with its original bytes <generic-b-status-summary-v4.json>`.', '', ':download:`Historical v3 aggregate retained with its original bytes <generic-b-status-summary.json>`.', '']
     return _render_certified_pairwise(value) + _render_programme_closeout(value) + _render_accumulated_findings(value) + _render_recovered_default_four(value) + _render_hybrid_teacher_gradient(value) + _render_hybrid_teacher_context(value) + _render_teacher_context_ablation(value) + _render_authenticated_teacher_tradeoff(value) + _render_type_isolation_tradeoff(value) + _render_partial_type_tradeoff(value) + _render_residual_support_refresh(value) + _render_h3_residual(value) + _render_head_gradient(value) + _render_targeted_h3(value) + _render_composite(value) + _render_within_update(value) + _render_state_mixture({}) + _render_query_refresh(value["h2_anchor"]["query-refresh-native"]) + _render_query_interaction(value["h2_anchor"]["query-interaction-native"]) + _render_dynamic(value["h2_anchor"]["dynamic-native"]) + _render_projection(value["h2_anchor"]["projection-native"]) + _render_expanded96(value["h2_anchor"]["expanded96-native"]) + _render_replay(value["h2_anchor"]["replay-native"]) + _render_balanced_refresh(value["h2_anchor"]["balanced-refresh-native"]) + _render_refresh_support(value["h2_anchor"]["refresh-native"]) + _render_joint_native(value["h2_anchor"]["joint-native"]) + _render_decoder_native(value["h2_anchor"]["decoder_native"]) + _render_relation_support(value["h2_anchor"]["relation_support"]) + _render_support_capture(value["h2_anchor"]["support_capture"]) + _render_source_supervision(value["h2_anchor"]["source_supervision"]) + _render_preservation(value["h2_anchor"]["preservation"]) + _render_retained_source(value["h2_anchor"]["retained_source"]) + _render_positive_object(value["h2_anchor"]["positive_object"]) + _render_h2_anchor(value["h2_anchor"]) + _render_supported_h3(value["supported_h3"]) + _render_neural_support(value["neural_support"]) + lines
+
+def closeout(record, digest):
+    """Only release the reviewed, byte-pinned aggregate and its provenance."""
+    _require(digest == CLOSEOUT_SHA256, "Joint typed-set review digest differs")
+    data = (json.dumps(record, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
+    _require(hashlib.sha256(data).hexdigest() == digest, "Joint typed-set payload differs")
+    # Separate the public metric table from its definitions and provenance.
+    metadata = {k: v for k, v in record.items() if k != "metrics"}
+    payload = (json.dumps({"source_sha256": digest, "result": metadata, "metrics": record["metrics"]},
+                          separators=(",", ":"), allow_nan=False) + "\n").encode()
+    _require(len(payload) <= LIMIT, "Joint typed-set download exceeds the bound")
+    return payload, {
+        "status_date": record["status_date"],
+        "primary": record["primary"], "mixed_vs_parent": record["mixed_vs_parent"],
+        "promotion": record["promotion"], "independent_coverage": record["independent_coverage"],
+        "metric_download": {"filename": CLOSEOUT, "bytes": len(payload),
+                            "sha256": hashlib.sha256(payload).hexdigest()},
+    }
+
+
+def render_closeout(record):
+    """Render the matched comparison and keep its historical reference separate."""
+    primary = record["primary"]
+    mixed = record["mixed_vs_parent"]
+    def estimate(contrast):
+        low, high = contrast["conditional_paired95"]
+        return f"{contrast['conditional_paired_delta']:+.6f} [{low:.6f}, {high:.6f}]"
+
+    def means(metric, category):
+        return [row[3] for row in record["metrics"][metric][category]["views"]]
+
+    selected = "selected_B_f1"
+    oracle = "coherent_oracle@4:selected_B_f1"
+    categories = ("charged", "mixed")
+    score = [sum(means(selected, c)[i] for c in categories) / 2 for i in range(3)]
+    ceiling = sum(means(oracle, c)[2] for c in categories) / 2
+    lines = [
+        "Joint type and daughter prediction", "----------------------------------", "",
+        "The model trained the mother-type head jointly with daughter membership at the first",
+        "generation (H1). The matched control kept the type weights frozen. Both started",
+        "from update 20 and ended at update 40. Parent and control scores were reused.",
+        "The same 16 charged and 16 mixed TRAIN collisions were excluded from fitting",
+        "but inspected repeatedly during development.", "",
+        "**Selected B source F1** measures overlap with the true detector sources.",
+        "Higher is better. The average gives each category equal weight.", "",
+    ]
+    rows = [[c.capitalize(), *[f"{v:.6f}" for v in means(selected, c)]] for c in categories]
+    rows.append(["Equal weight", *[f"{v:.6f}" for v in score]])
+    lines += _table(["Category", "Parent", "Frozen type", "Joint type"], rows)
+    lines += [
+        ".. raw:: html", "",
+        '   <figure class="gain-chart"><figcaption>Gain over the frozen control · source F1</figcaption>',
+    ]
+    for label, gain in (("Model selection", primary["nominal_paired_delta"]),
+                        ("Oracle@4", ceiling - score[1]), ("Required gain", record["gain_margin"])):
+        lines.append(f'   <div><span>{label}</span><meter aria-label="{label}" min="0" max="0.025" '
+                     f'value="{gain}"></meter><strong>+{gain:.6f}</strong></div>')
+    lines += [
+        '   <small>Scale from 0 to +0.025. Oracle selection uses truth after inference.</small></figure>', "",
+
+        f"* Joint minus frozen, equal weight **{estimate(primary)}**. The target was",
+        f"  +{record['gain_margin']:.3f}. Even the upper end of the paired 95% interval falls short.",
+        f"* Joint minus parent, mixed only **{estimate(mixed)}**. Both continuations",
+        "  scored the same on mixed events. The decline relative to the parent cannot",
+        "  be attributed to the added type objective alone.", "",
+        "Intervals use 2,000 paired resamples of whole collisions. All 32 collisions",
+        "were processed. Each view recorded **0/64** for exact topology with PID,",
+        "topology alone and exact source membership. No independent collisions were",
+        "evaluated out of 12,000 required. Fake-B rates for all four continuum flavours",
+        "and aligned probability scores are unavailable.", "",
+        "Where the reconstruction loses information", "-------------------------------------------", "",
+    ]
+    lines += _table(["Source F1", "Charged", "Mixed"], [
+        [label, *[f"{means(metric, c)[i]:.6f}" for c in categories]]
+        for label, metric, i in [("Parent H1", "H1:source_f1", 0), ("Joint H1", "H1:source_f1", 2),
+                                 ("Joint B, model selection", selected, 2),
+                                 ("Joint B, oracle@4", oracle, 2)]
+    ])
+    support = record["support_audit"]
+    cost = record["cost"]
+    lines += [
+        f"Even truth-assisted selection among the four returned forests gives {ceiling:.6f}",
+        f"on average, only {ceiling - score[1]:+.6f} above the frozen control’s selected score.",
+        "This diagnostic bounds reranking on these saved outputs only. The oracle",
+        "cannot be used at inference.", "",
+        f"A subsequent check of {support['contexts']} training contexts and {support['queries']} queries found",
+        f"no eligible alternative-type target. Of {support['candidates']} candidates, {support['incomplete_labels']} lacked complete",
+        f"labels and {support['no_legal_query']} lacked a legal query. Investigate how candidates become",
+        "eligible before increasing training time. A follow-up using one mixed target",
+        "had no reviewed reconstruction result at the cutoff.", "",
+        f"Training and assessment allocated {cost['combined_allocated_cpu_seconds']:,} CPU seconds",
+        f"({cost['combined_used_cpu_seconds']:,.3f} used) and {cost['training_gpu_hours']:.6f} GPU hours.",
+        "Local overhead was incompletely measured.", "",
+        f":download:`December metrics, paired intervals and source hashes <{CLOSEOUT}>`.",
+        "The download includes the number of measured collisions at each generation.",
+        "A null nominal mean denotes incomplete support.", "",
+        "Earlier Generic B results", "-------------------------", "",
+        "The November programme closed without a qualifying model. A beam policy",
+        "improved selected B source F1 by 0.11654 but failed three continuum checks.",
+        "The subsequent pairwise training gain of 0.00745 also missed the 0.02 target.",
+        "The GB001 static census measured compatibility of labels only.", "",
+        "See the :doc:`campaign review <../../generic_b_review>` and the",
+        ":doc:`archived dashboard details <generic_b_history>` for their distinct cohorts.", "",
+    ]
+    return lines

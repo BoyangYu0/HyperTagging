@@ -114,15 +114,18 @@ so a mother can be recursively complete and still carry
 targets. Full physical-decay completeness, strict-root representability and
 diagnostic target populations have separate meanings and denominators.
 
-Use ``scripts/verify_preprocessing.py`` to check tree structure, PID and p4
-closure. ``scripts/build_dataset_index.py`` and
-``scripts/build_training_selection.py`` prepare indexed role selections; their
-options are in the :doc:`catalogue <_generated/catalog/index>`. Production
+Use ``scripts/verify_preprocessing.py`` to check tree structure, charge and
+p4 closure and print PID statistics. The historical reduced campaign uses
+``scripts/build_training_selection.py`` for whole-shard roles. Build the
+index from the approved selection with ``scripts/build_dataset_index.py``.
+See :doc:`pipeline` for the order of operations and the
+:doc:`catalogue <_generated/catalog/index>` for flags. Production
 shards also carry sidecars and completion markers binding schema, counts,
 source/config provenance and content hashes. Validation checks unique UIDs,
 non-overlapping source ranges and common contracts across shards.
 
 The :doc:`dashboard <_generated/status/index>` records the scientific status.
-The current-status record reports no current-revision representative real
-pilot and unresolved KLM training scope. Fixture schema checks establish
-readability and invariants, not detector completeness or physics efficiency.
+KLM scope is campaign-specific. The reduced campaign records inclusion.
+A larger campaign still needs a representative canary if KLM is included.
+Fixture checks and small mDST pilots establish only the tested software
+behavior. Detector completeness and physics efficiency require separate evidence.

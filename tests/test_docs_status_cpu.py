@@ -35,6 +35,7 @@ def evidence(tmp_path, monkeypatch):
     monkeypatch.setattr(status, "_git", lambda *_args: None)
     documents = {
         "generic_b_review": {"reserved": True},
+        "generic_b_closeout": {"reserved": True},
         "reconstruction_cr032_review": {"reserved": True},
         "reconstruction_phase86_review": {"reserved": True},
         "reconstruction_phase74_review": {"reserved": True},
@@ -428,18 +429,25 @@ def test_current_repository_dashboard_surfaces_recorded_acceptance_values(tmp_pa
     assert manifest["pretraining"]["recorded_step"] == 54064 and manifest["pretraining"]["planned_steps"] == 108128
     assert manifest["pretraining"]["calibration_status"] == "PENDING"
     rendered_status = (tmp_path / "generated" / "index.rst").read_text().replace("\\-", "-").replace("\\/", "/")
-    assert "GB001: completed generic-sample static target-contract census" in rendered_status
-    assert rendered_status.index("GB001: completed generic-sample static target-contract census") < rendered_status.index("All studies")
-    assert "34,819" in rendered_status and "6,378" in rendered_status
-    assert "20,000 B and 8,000 continuum collisions" in rendered_status
-    assert "GB002: local transfer complete; scientific authentication unresolved" in rendered_status
-    assert "as-of snapshot at the reviewed science-loop resumption boundary" in " ".join(rendered_status.split())
-    assert "not a live job monitor" in rendered_status
-    assert "0 authenticated, 1 failed and 3,071 unreached" in rendered_status
-    assert "reviewed Astra/Sol science loop has since resumed" in " ".join(rendered_status.split())
-    assert "two Generic B training sample sizes by two network widths" in " ".join(rendered_status.split())
-    assert "do not constitute execution approval" in " ".join(rendered_status.split())
-    assert "Latest learned full reconstruction evaluation — CR054" in rendered_status
+    assert "Joint type and daughter prediction" in rendered_status
+    assert "0.001033" in rendered_status and "-0.056588" in rendered_status
+    assert "generic_b_history" in rendered_status and "GB002: local transfer" not in rendered_status
+    assert rendered_status.count("Generic B reconstruction · 16 December 2026") == 2  # HTML and text
+    current = manifest["reconstruction"]["generic_b"]["joint_typed_set"]
+    assert current["promotion"] is False
+    assert current["independent_coverage"] == {"processed": 0, "requested": 12000}
+    archive = (tmp_path / "generated" / "generic_b_history.rst").read_text()
+    assert "GB001: completed generic-sample static target-contract census" in archive
+    assert "34,819" in archive and "6,378" in archive
+    assert "20,000 B and 8,000 continuum collisions" in archive
+    assert "GB002: local transfer complete; scientific authentication unresolved" in archive
+    assert "as-of snapshot at the reviewed science-loop resumption boundary" in " ".join(archive.split())
+    assert "not a live job monitor" in archive
+    assert "0 authenticated, 1 failed and 3,071 unreached" in archive
+    assert "reviewed Astra/Sol science loop has since resumed" in " ".join(archive.split())
+    assert "two Generic B training sample sizes by two network widths" in " ".join(archive.split())
+    assert "do not constitute execution approval" in " ".join(archive.split())
+    assert "Historical reconstruction evaluation — CR054" in archive
     assert "CR032 native membership feasibility" in rendered_status
     assert "50/64" in rendered_status
     assert "Phase86 structural reachability" in rendered_status

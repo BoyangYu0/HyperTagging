@@ -6,24 +6,32 @@ particles using a shared hyperbolic encoder and a level-autoregressive decoder.
 This wiki documents the current implementation, its historical compatibility
 paths, and the evidence available in this checkout.
 
-Start with :doc:`dataset`, follow :doc:`training` and :doc:`reconstruction`,
-then use :doc:`evaluation` to interpret results. The
-:doc:`_generated/status/index` leads with recorded model performance and
-identifies measurements that remain unavailable.
+Read the :doc:`project_report` for the conclusions, limitations and proposed
+experiments. Use the :doc:`pipeline` to reproduce a run and the
+:doc:`_generated/status/index` to inspect measurements and download evidence.
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
+   :caption: Results and decisions
+
+   project_report
+   _generated/status/index
+   study_review
+   generic_b_review
+   studies
+   phase84_85
+   previous_studies
+
+.. toctree::
+   :maxdepth: 1
    :caption: Physics and implementation
 
+   pipeline
+   setup
    dataset
    training
    reconstruction
    evaluation
-   _generated/status/index
-   phase84_85
-   previous_studies
-   studies
-   setup
    architecture
    workflows
    basf2

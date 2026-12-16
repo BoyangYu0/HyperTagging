@@ -1,6 +1,12 @@
 Earlier studies
 ===============
 
+See the :doc:`project_report` for the overall conclusions and future work.
+The :doc:`study_review` and :doc:`generic_b_review` explain which later
+results supersede earlier recommendations. The
+:doc:`November archive <_generated/status/generic_b_history>` retains the
+earlier Generic B dashboard in full.
+
 The :doc:`dashboard <_generated/status/index>` collects earlier study decisions
 in one summary and expands only the latest completed study. Historical metrics
 retain their original populations and definitions; differences across cohorts

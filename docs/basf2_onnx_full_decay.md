@@ -26,7 +26,7 @@ physics constraints. Competing partial trees survive according to a bounded
 beam score, so the locally best first composite need not determine the final
 tree. Exact within-level proposal-set search is capped at 12 proposals.
 
-The v1 deployment beam differs from the strict offline full-depth beam. It
+The deployment beam differs from the strict offline full-depth beam. It
 decodes one mother type, cardinality and daughter set per query, then retains
 coherent subsets across levels using the manifest's `sum_confidence` score.
 It does not enumerate the offline beam's alternative type/daughter decisions
@@ -37,18 +37,18 @@ checkpoint before making a parity or physics-performance claim.
 
 ## Runtime boundary
 
-The runtime loads only `manifest.json`, NumPy, and per-level ONNX graphs. The
+The event module runs the per-level ONNX graphs with ONNX Runtime. The
 manifest fixes tensor names and shapes, feature ordering, PID vocabulary,
-normalizers, reconstruction policy, graph SHA-256 hashes, and compatible
+normalizers, reconstruction policy, graph SHA-256 hashes and compatible
 basf2 releases. Model and manifest hashes are checked before the first event.
-The v1 graphs use fixed `max_nodes` and `max_sources` capacities.
+Each graph has fixed `max_nodes` and `max_sources` capacities.
 
-The v1 runtime also requires identical query and daughter-cardinality counts
-across all exported levels. Current scientific checkpoints with different
-per-level capacities cannot export a full bundle under this contract; they
-need a runtime/manifest extension that preserves the trained model's shapes.
-Changing or reshaping the checkpoint to fit a uniform graph would change the
-model being evaluated.
+New exports use `hypertagging-onnx-bundle-v2`. Every graph has a positive
+query count and daughter-cardinality limit recorded in the graph entry
+and `decoder_capacities_by_level`. Runtime shape checks use that level's
+values. Top-level maxima size allocations. V1 bundles retain uniform decoder
+capacities. Preserve the trained heads unchanged. This shape support leaves
+the deployment ranking policy distinct from offline full-depth search.
 
 The tested CVMFS environment is `light-2607-kasei`:
 
@@ -63,19 +63,16 @@ and the current software documentation is at <https://software.belle2.org/>.
 
 ## Export a trusted checkpoint
 
-Export happens in the training environment, never inside event processing:
+Export happens in the training environment. Set `RECO` to the trusted
+reconstruction checkpoint and `BUNDLE` to a new or empty destination.
+Verify the example levels and capacities against the intended inputs.
 
 ```bash
-PYTHONPATH=src .venv/bin/python scripts/export_full_decay_onnx.py \
-  artifacts/runs/ht-reconstruction-transfer-fullscale-20260824/15979725/training/best_rollout_edge_f1.pt \
-  /path/to/new/hypertagging-onnx-bundle \
-  --levels 1 2 3 4 5 6 \
-  --max-nodes 128 \
-  --max-sources 128
+python scripts/export_full_decay_onnx.py "$RECO" "$BUNDLE" \
+  --levels 1 2 3 4 5 6 --max-nodes 128 --max-sources 128 --dry-run
 ```
 
-Use `--dry-run` first to validate the checkpoint and print the resolved
-contract without writing a bundle. The destination must be new or empty.
+Inspect the resolved contract, then remove `--dry-run` to write the bundle.
 `--force` can replace only an existing bundle whose manifest and graph hashes
 still validate; it will not remove an unrelated directory.
 
@@ -141,14 +138,3 @@ Particle tree materialization, Track PID detector-availability parity, and
 non-interference with existing DataStore objects. Before physics use, export
 all intended levels/capacities and validate reconstruction efficiency, purity,
 calibration, and input-list selection on a representative sample.
-
-
-## Per-level capacities (bundle v2)
-
-New exports use `hypertagging-onnx-bundle-v2` with a positive query/cardinality
-capacity for every exported level, bound in both graph entry and contract.
-Top-level capacities are allocation envelopes; runtime shape validation uses
-the actual selected level. V1 bundles retain uniform-capacity support. This
-removes the export restriction for heterogeneous scientific decoders without
-reshaping their checkpoint tensors. Host proposal/ranking semantics remain the
-separately documented deployment policy; per-level export is not search parity.

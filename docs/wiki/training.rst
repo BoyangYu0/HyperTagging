@@ -146,12 +146,16 @@ defaults, YAML, then explicitly supplied CLI flags. Architecture, PID/features,
 normalizers, target/constraint policies, sampling and curriculum state are
 checkpoint contracts. Encoder transfer measures key/shape coverage.
 
-Pretraining keeps the configured full-objective best checkpoint and separate
-optional diagnostic tracks. Reconstruction keeps teacher-forced loss and
-rollout edge-F1/validity best tracks independently. Primary rollout selection
-requires nonzero rollout/edge/p4 denominators, validity at least 0.999, complete
-p4 closure at the configured tolerance and zero source conflicts. Validation
-cohorts are fixed; optimizer, scheduler, scaler and RNG states support resume.
+Pretraining minimizes the full validation objective by default. Scientific
+runs require positive channel memory, failure on sustained zero positive
+support and a progressive schedule reaching all four phases. Reconstruction
+keeps separate teacher-forced, edge F1, complete-target efficiency, depth
+and validity tracks. In scientific mode, maximize free-rollout edge F1 or
+micro complete-target efficiency. See :doc:`pipeline` for both commands.
+Primary rollout selection requires nonzero rollout, edge and p4 denominators,
+validity at least 0.999, complete p4 closure at the configured tolerance
+and zero source conflicts. Validation cohorts are fixed. Optimizer,
+scheduler, scaler and RNG states support resume.
 Exact mid-epoch replay is supported with zero loader workers.
 
 Compatibility loss families

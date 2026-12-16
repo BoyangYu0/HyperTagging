@@ -5,7 +5,7 @@ The category-complete evaluation does not establish an exact retained B-tag adva
 
 The same immutable cohort contains **2,000 distinct processed collisions in each of charged, mixed, ccbar, uubar, ddbar and ssbar**, 12,000 per arm. All requested collisions were processed; none was replaced or omitted for difficult or unavailable truth. Full and half scope share collisions. No sealed test was accessed and no scientific model is promoted.
 
-The :doc:`dashboard <_generated/status/index>` gives the leading efficiency results and links every historical and current aggregate download. This review separates policy-sized primary measurements from native and beam diagnostics.
+The :doc:`download catalogue <_generated/status/downloads>` retains the efficiency measurements and historical aggregates. This review separates policy-sized primary measurements from native and beam diagnostics.
 
 Primary tagging and coherent pairs
 ----------------------------------

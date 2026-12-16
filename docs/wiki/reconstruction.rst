@@ -122,7 +122,7 @@ reconstruction lineage before evaluation of immutable validation/test
 selections. :py:mod:`hypertagging.deployment` exports manifest-bound ONNX level
 graphs, and :py:mod:`hypertagging.basf2_integration` constructs fresh candidates
 inside basf2. See :doc:`basf2` for integration. CPU beam fixtures establish
-search behavior. The dated campaign pages report the separate proposal-set
-ranking diagnostic (``--beam-width N`` without ``--beam-search``); those results
-do not establish trained full-depth beam performance. Candidate populations
-and scoring must match before comparing either search with greedy.
+search behavior. A report produced with ``--beam-width N`` for N greater than
+one and no ``--beam-search`` flag uses the separate proposal-set ranking
+diagnostic. Check the recorded policy and cohort before comparing any
+search result with greedy. See :doc:`pipeline` for a matched evaluation.

@@ -1,3 +1,30 @@
+# Current repository audit status
+
+## Research closeout — 2026-12-16
+
+**Retain the research reference. No checkpoint is promoted for physical B
+tagging.** The [project report](../wiki/project_report.rst) and
+[study reviews](../wiki/studies.rst) supersede earlier proposed next actions.
+Dated observations below keep their original cohorts and scope.
+
+The latest reviewed joint H1 type and daughter-set comparison processed
+32/32 exposed training-role collisions excluded from fitting. Against the
+frozen-type control, selected B source F1 changed by +0.001033, paired 95%
+interval [0, +0.003098], below the +0.020 requirement. The mixed change
+against the parent was −0.056588 [−0.117002, −0.001292]. All three views had
+0/64 exact, topology-only and inclusive recoveries. Current independent
+coverage is 0/12,000. No current continuum acceptance is available.
+The [aggregate](../metrics/generic-b-joint-typed-set-v1.json) retains
+denominators, uncertainty, costs and provenance.
+
+The subsequent support review found no new eligible alternative-type target
+among 16 candidates. The proposed prefilter objective had one exploratory
+mixed training target, with no reviewed native result by the cutoff. The
+November programme remains closed. Preserve the reference and measure where
+correct groups disappear before considering any scale-up.
+
+## Historical review notes, newest first
+
 GB101 reviewed pairwise TRAIN update (25 November 2026): selected-B source F1 delta +0.007446604028066881, conditional paired95 [-0.022107948033487406,0.037041089554150614], below registered margin0.02. Mixed H3/H4/H5 source and H3/H4 edge point nonharm failures have broad intervals; no statistically established harm or promotion. Processed52/64 comparison views,12 unavailable; independent0/12000 and all four backgrounds unavailable. Measured compute2698 allocated CPU-seconds,496.399 used CPU-seconds,0.01 GPU-hours. Next:certified support expansion before separately admitted matched BCE breadth fitting.32 completed support captures are not independent assessment and must not be replayed. Existing programme closure and all historically scoped greedy/beam/oracle findings remain in force. Earlier dated entries below retain historical next actions.
 
 GB101 accumulated adaptive TRAIN review (20 November 2026): generated-context H3 edge gain coexists with mixed/depth harms; corrected weighting fails all four primary requirements. Same-fit12 recapture adds zero contexts/membership masks. Refreshed assignments improve H3 edge F1 by0.02476080,paired95[0.02401961,0.02550198],but selected-B F1 changes-0.04279171,paired95[-0.14272628,0.05714286],and seven nonharm checks fail. All overall gates fail;no checkpoint/oracle promotion. Independent coverage0/12000;current-continuation backgrounds unavailable. Original default-four greedy/beam and its eight-per-flavour reused background panel remain separately scoped. Next:four distinct eligible mixed TRAIN collisions after external authentication restoration and separate finite admission;prepared drafts are not launchable. Earlier dated GB101 entries below are preserved historical snapshots,with next actions superseded by this review.
@@ -137,8 +164,6 @@ Charged H3 quality harmed despite improved teacher fit. Gate failed; no promotio
 Independent coverage 0/12000; each continuum background unavailable. Historical
 downloads retained. Next: independently reviewed generated-state capture/support,
 then matched training only after finite counts are frozen.
-
-# Current repository audit status
 
 ## Generic-B H2 fit/native divergence and corrected depth (14 November 2026)
 

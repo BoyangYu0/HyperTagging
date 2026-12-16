@@ -20,26 +20,42 @@ not measure physics performance.
 
 ## Reconstruction training
 
-Model architecture is resolved from `tiny_cpu`, `gpu_debug`, `small_candidate`,
-or `production_baseline`; every dimension and level-specific query/cardinality
-override is serialized into the checkpoint. Within an allocated production
-job, use an immutable source-role selection and its authenticated index:
+The [end-to-end guide](wiki/pipeline.rst) gives the scientific pretraining,
+frozen-transfer, checkpoint validation and evaluation commands in dependency
+order. Use the same authenticated selection and index for both trainers.
+Scientific pretraining requires positive channel memory,
+`--channel-zero-positive-action fail` and time in all four progressive phases.
+
+Select `tiny_cpu`, `gpu_debug`, `small_candidate` or `production_baseline` with
+`--model-preset`. The YAML architecture snapshots under `configs/model_presets`
+include version metadata outside the CLI schema. Use `--config` only for a
+mapping of recognized parser settings. Explicit flags override those settings.
+Specify any per-level query and cardinality overrides explicitly and check the
+resolved checkpoint architecture against the indexed capacity scan.
+
+For a frozen-encoder comparison inside an allocated HTCondor job, set
+`SELECTION`, `INDEX` and `PRE` to the approved manifest, index and matching
+pretrained checkpoint. Supply a fresh `RECO_DIR` and the protocol's update
+budget, batch size, seed, validation counts and cadence. This example assumes
+the indexed targets fit the `small_candidate` capacities.
 
 ```bash
 python scripts/train_level_reconstruction.py \
-  --config configs/model_presets/production_baseline.yaml \
-  --data /data/volume/train-selection.json \
-  --dataset-index /data/volume/dataset_index.json \
-  --scientific-mode \
-  --pretrained-encoder /data/volume/pretrain/checkpoint.pt \
-  --device cuda --output-dir /data/volume/reconstruction
+  --model-preset small_candidate --data "$SELECTION" --dataset-index "$INDEX" \
+  --scientific-mode --pretrained-encoder "$PRE" --target-policy complete_only \
+  --max-steps "$RECO_STEPS" --freeze-pretrained-encoder-steps "$RECO_STEPS" \
+  --batch-size "$BATCH" --seed "$SEED" --num-workers 0 \
+  --max-validation-events "$VALID_N" --rollout-validation-events "$ROLLOUT_N" \
+  --validate-every "$EVERY" --rollout-validate-every "$EVERY" \
+  --best-metric predicted_edge_f1 --best-mode max \
+  --device cuda --output-dir "$RECO_DIR"
 ```
 
-Production-baseline encoder transfer rejects major shape mismatches or transfer
-coverage below the configured minimum unless the explicit low-coverage
-override is supplied. Exact single-worker resume replays the deterministic
-epoch iterator through the stored batch index; no unused parquet row-group
-cursor is claimed.
+Scientific mode requires maximizing `predicted_edge_f1` or
+`micro_complete_target_efficiency`. The CLI's default teacher-forced loss
+and minimization mode are incompatible with scientific selection. Check
+encoder key and shape coverage and preserve the transfer report. Exact
+mid-epoch resume requires zero loader workers and a fresh output directory.
 
 The real-parquet CPU pilot below is diagnostic and separate from scientific
 selection and from the fixture-only dry run:
@@ -89,8 +105,10 @@ by default; `truth_guided_structural_relation_inputs` is a compatibility
 ablation and is serialized with the training configuration.
 
 `validate_every` triggers held-out validation over a fixed event cohort.
-Scientific mode selects manifest-validation-role UIDs by a stable hash and
-serializes them; `validation_batches` is retained for non-scientific CI only.
+Scientific mode uses fixed validation-role UIDs selected by stable hash or
+restored from the run contract. Set `--validation-events` explicitly in
+pretraining. Otherwise the event limit falls back to the product of
+`validation_batches` and batch size.
 Validation aggregates total/component losses, relation accuracy,
 topology-safe parent ranking, tree distance, radius monotonicity,
 variance/covariance/effective rank/boundary fraction, channel retrieval, and
@@ -116,9 +134,10 @@ this metric while its intermediate hierarchy fails strict LCAG. The legacy
 an isolated input leaf; `canonical_subtree_exact_match` also includes leaves.
 Use the strict full-decay metrics for hierarchical reconstruction claims.
 
-Reconstruction writes independent `best_teacher_forced.pt`,
-`best_rollout_edge_f1.pt`, and `best_rollout_tree_validity.pt` tracks, plus
-`latest.pt` and `checkpoint.pt`. A rollout track can update only on a validation
+Reconstruction has independent `best_teacher_forced.pt`,
+`best_rollout_edge_f1.pt`, `best_rollout_complete_target_efficiency.pt`,
+`best_rollout_depth_fraction.pt` and `best_rollout_tree_validity.pt` tracks,
+plus `latest.pt` and `checkpoint.pt`. A rollout track can update only on a validation
 step that actually ran rollout. The configurable `best.pt` compatibility alias
 records its metric, mode, denominator, validation event UIDs, rollout/constraint
 policy, PID mode, thresholds, and selection reason. Resume rejects changed
@@ -229,50 +248,29 @@ stored in the checkpoint config.
 
 ## uv environments and activation
 
-Use the installed uv binary explicitly. The project environment is synchronized
-without relocking, and the CUDA environment is synchronized from its separate
-hashed requirements lock:
+Use the tracked project lock with Python 3.11 in a new checkout.
 
 ```bash
-/home/b/Boyang.Yu/.local/bin/uv sync --frozen --all-extras
-/home/b/Boyang.Yu/.local/bin/uv pip sync --strict --require-hashes \
-  --python /project/agkuhr/users/boyang/envs/hypertagging-gpu-cu126-v1/bin/python \
-  --index-url https://pypi.org/simple \
-  --extra-index-url https://download.pytorch.org/whl/cu126 \
-  environment/gpu/requirements-cu126.lock
+uv sync --frozen --all-extras --python 3.11
+source scripts/activate_env.sh project
+uv pip check
+python scripts/check_uv_lock_direct_dependencies.py
 ```
 
-The committed `uv.lock` records every direct runtime dependency from
-`pyproject.toml`, including `scipy` and `PyYAML`, in both the editable-root
-dependency list and `requires-dist` metadata. Reproduce and verify the project
-environment without manual package restoration:
-
-```bash
-/home/b/Boyang.Yu/.local/bin/uv sync --frozen --all-extras
-/home/b/Boyang.Yu/.local/bin/uv pip check
-/home/b/Boyang.Yu/.local/bin/uv run --frozen --all-extras \
-  python scripts/check_uv_lock_direct_dependencies.py
-```
-
-Source the tracked helper directly, or use the Bash functions installed below:
-
-```bash
-source scripts/activate_env.sh project  # project .venv
-source scripts/activate_env.sh gpu      # frozen CUDA 12.6 venv
-htenv
-htgpu
-```
-
-Each activation changes to this checkout and sets `HYPERTAGGING_ENV_MODE` to
-`project` or `gpu`.
+The activation helper uses the checkout's `.venv` in project mode and a
+site-specific path in GPU mode. See [GPU setup](../environment/gpu/README.md)
+for the separately frozen CUDA environment. For an external environment,
+activate its own `bin/activate` directly.
 
 ## GPU and production boundary
 
-Real data, real model sizes, and long training use guarded batch execution.
-CUDA outside an authorized batch or bounded diagnostic is refused unless the
-command is explicitly tiny and
-`--allow-local-tiny-gpu-test` is supplied; that path checks `condor_q`,
-`nvidia-smi`, and active GPU processes first. No training script submits a job.
+Real training uses guarded batch execution. The pretraining CLI accepts
+`--gpu-execution-mode scientific_slurm` with the allocated GPU resource
+type, or detects HTCondor automatically. The generic reconstruction CLI
+uses the HTCondor guard for CUDA. For Slurm reconstruction use the
+corresponding reviewed site launcher. Local pretraining microtests require
+the dedicated admission receipt and watchdog. The tiny-test flag alone
+cannot authorize CUDA. Neither trainer submits a job.
 
 See [batch commands](condor.md) and the [shared-GPU rules](../environment/gpu/README.md#shared-gpu-rules).
 Overlap training with CPU full-reconstruction evaluation of completed checkpoints
@@ -287,8 +285,9 @@ dropping node overflow. Pretraining progresses once through four checkpointed
 phases: 20% FSP-only, 25% truth-guided distance/radius, 30% multilevel channel
 memory, and 25% corrupted composites/hard negatives. Explicit step or event
 durations and the phase cursor are part of the resume contract; the old cycling
-behavior exists only as `legacy_alternating_ablation`. Reconstruction optimizes every target level in each
-batch. Teacher-forced validation is batched; seeded scheduled/free checks use
+behavior exists only as `legacy_alternating_ablation`. Reconstruction defaults
+to all target levels in each batch. Record any other level sampling mode.
+Teacher-forced validation is batched. Seeded scheduled/free checks use
 the bounded `evaluation_reference_rollout`. `batched_free_rollout` performs
 multi-event, multi-level padded decoding and append with per-event stopping and
 CPU reference equivalence. It is not production-ready until the guarded CUDA

@@ -84,9 +84,10 @@ it does not measure physical momentum resolution.
 Raw-track PID must respect charge. Checkpoints keep decision and construction
 modes distinct: ``soft_decision_hard_construction`` uses soft kinematics for
 neural decisions and hard PID to persist daughters. Detector availability masks
-distinguish missing measurements from zero placeholders. Static detector blocks
-use train-fitted normalization; common/composite blocks stay in physical units
-until the model-owned transform, which is reused after each rebuild. Runtime
+distinguish missing measurements from zero placeholders. Track and ECL
+blocks use train-fitted normalization. KLM uses fixed physical scales.
+Common and composite blocks stay in physical units until the model-owned
+transform, which is reused after each rebuild. Runtime
 slots without training observations use identity scaling.
 
 Geometry and search

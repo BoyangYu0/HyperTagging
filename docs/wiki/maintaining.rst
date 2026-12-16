@@ -283,3 +283,23 @@ Per-record and whole-archive hashes bind exact reconstruction. The page renders
 from the complete records before indexing; all existing historical metric
 and row downloads remain unchanged. Byte limits and privacy checks remain
 unchanged. This is a delivery repair, without new scientific measurements.
+
+
+December review and archive
+---------------------------
+
+The active dashboard reads the pinned December aggregate in
+``docs/metrics/generic-b-joint-typed-set-v1.json``. Its digest covers the
+canonical JSON including the final newline. The public download separates
+that digest, the result metadata and the metric table. Interpret each metric using the included
+``view_order``, ``metric_fields``, ``paired_order`` and ``paired_fields``.
+The third element of each view is the conditional mean. The fourth is
+the nominal mean and stays null when observations are missing.
+
+Keep the historical source bindings in place. The complete historical render
+now lives at :doc:`_generated/status/generic_b_history`. To advance the
+dashboard, review the new source, add a versioned allowlist entry and digest,
+and test the projection, dates, matched populations and historical downloads.
+Use the protected fast-forward procedure in ``scripts/promote_verified_commit.py``
+after both push workflows succeed for the publication branch. Confirm the
+deployed report, dashboard and metric digests against the approved commit.

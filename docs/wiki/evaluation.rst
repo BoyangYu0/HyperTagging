@@ -59,8 +59,8 @@ Complete final evaluation policy
 --------------------------------
 
 Every model or arm needs at least **2,000 distinct processed collision events
-in each of charged, mixed, ccbar, uubar, ddbar and ssbar**: at least12,000 per
-arm, using the same immutable category-stratified cohort across arms and scopes.
+in each of charged, mixed, ccbar, uubar, ddbar and ssbar**. This totals at
+least 12,000 per arm, using the same immutable category-stratified cohort across arms and scopes.
 These are collision counts, not pooled categories, candidates, B trials or
 planned reservations. Fresh deterministic ledger reservations must be disjoint
 from training, fitting, checkpoint selection and prior adaptive reservations.
@@ -69,13 +69,48 @@ condition on easy truth, or open sealed test data. Smaller native, beam, oracle
 and auxiliary samples remain visibly diagnostic with their actual category counts.
 Nominal unavailable-truth trials and failed-event accounting are retained.
 
-Latest measured efficiencies: Phase70
--------------------------------------
+Continuous quality in the December Generic B comparison
+--------------------------------------------------------
 
-The :doc:`Phase70 decoder evaluation <phase70>` is the current
-complete greedy evaluation: 2,000 processed collisions in each of six source
-categories, 12,000 per arm and scope. Its 4,000 charged/mixed B-pair collisions
-supply 8,000 nominal B trials and 4,000 event trials. Continuum supplies the
+The :doc:`Generic B review <generic_b_review>` uses a research observer
+alongside exact tagging. These definitions apply to its December joint
+type and daughter-set comparison. Earlier studies retain their own observers.
+
+* **Selected B source F1.** After inference, align up to two accepted B
+  candidates from the selected forest to retained B targets by maximizing
+  total source F1 one-to-one. Discard zero-overlap assignments. Source F1
+  is twice the intersection size divided by the sum of the two set sizes.
+  Intersection over union (IoU) divides the intersection size by the union
+  size. A known, missed B scores zero. The whole-collision mean requires
+  both slots to be scored. A missing truth slot stays unavailable.
+* **Per-height quality.** At each height, assign predicted mothers to known
+  targets by the same source-overlap rule. Average source F1 over known
+  targets within a collision. For each matched mother pair, align the direct
+  daughters one-to-one by source F1. A hard edge earns one unit for a
+  positive-overlap daughter match. A soft edge earns the smaller of the
+  mother and daughter source F1 values. Sum credits and divide twice that
+  sum by the total predicted and true edge counts for edge F1. Extra
+  predictions and missed targets contribute edges to the denominators.
+  Neither edge score requires the exact recursive tree or PID.
+* **Coherent oracle at four.** Compare up to four actually returned forests.
+  Choose one forest for the collision by its two-slot mean source F1 using
+  truth only after search. The difference from model-ranked selection bounds
+  the gain from reranking that fixed pool on this panel. It places no bound
+  on a search that generates different forests.
+* **Paired uncertainty.** Compute treatment minus control for each common
+  collision, average within charged and mixed separately and weight those
+  categories equally. Resample paired collisions within category using
+  the same draws for both models. Conditional means use observed pairs.
+  For missing pairs, nominal bounds allow a difference from −1 to +1 per
+  unknown collision. Report the missing count and the bounds alongside
+  conditional intervals. Repeated training-role comparisons remain exploratory.
+
+Worked example from Phase70
+---------------------------
+
+The :doc:`Phase70 decoder evaluation <phase70>` processed 2,000 collisions
+in each of six source categories, 12,000 per arm and scope. Its 4,000
+charged/mixed B-pair collisions supply 8,000 nominal B trials and 4,000 event trials. Continuum supplies the
 remaining 8,000 collisions and has separate fake-B and component metrics.
 
 In both full and half scope, exact retained tagging is **0/8,000** for both
@@ -83,7 +118,7 @@ arms. Inclusive grouping is **0/8,000** with bias enabled and **1/8,000 (0.0125%
 with bias disabled; event-any recovery is respectively **0/4,000** and
 **1/4,000 (0.025%)**. Neither arm recovers both Bs in one event. Twenty-four exact
 truth trials remain unavailable within the nominal denominators; inclusive
-membership is available for all8,000 B trials. Full and half views reuse the same collisions.
+membership is available for all 8,000 B trials. Full and half views reuse the same collisions.
 
 The 60-event-per-arm beam is diagnostic: ten collisions per category, with
 0/40 exact and inclusive B successes in each arm/scope for top1 and retained
@@ -93,8 +128,13 @@ samples must not be pooled with this supplementary cohort. A single inclusive
 success does not establish a recursive-quality advantage, and zero observed
 successes do not prove zero population efficiency.
 
-See the :doc:`dashboard <_generated/status/index>` for efficiency-first results,
-all-study summaries and the complete download catalogue.
+The later :doc:`Phase71 <phase71>` and :doc:`Phase72 <phase72>` comparisons
+also meet the six-category greedy quota. For example, Phase72 measured
+0/8,000 exact tags in both arms. Inclusive grouping recovered 2/8,000
+without the overlap objective and 1/8,000 with it. Seventeen exact-truth
+trials were unavailable and remain in each nominal denominator. Keep
+each comparison within its own cohort and protocol. See the
+:doc:`dashboard <_generated/status/index>` for summaries and downloads.
 
 Validation losses and representation diagnostics
 --------------------------------------------------------
@@ -314,7 +354,7 @@ Flat-membership development availability
 ----------------------------------------
 
 :doc:`Phase74 <phase74>` evaluates raw and constraint-accepted retained source
-memberships on600 development collisions, not policy-sized primary reconstruction.
+memberships on 600 development collisions. This is a development assessment.
 The flat interface has no physical tree, exact-tree top1, physical beam pool or
 p4 closure; those quantities are unavailable. Latent source-set merge survival
 is a separate diagnostic. Relation accuracy is conditional on identifiable

@@ -68,7 +68,7 @@ def test_generic_b_aggregate_preserves_static_and_unavailable_semantics(tmp_path
         "evaluated_channel_groups": 256, "evaluated_b_trials": 256, "exact_successes": 0,
         "successful_channel_groups": 0, "unavailable": 0,
     }
-    rendered = " ".join(generic_b.render(value))
+    rendered = " ".join(generic_b.render_archive(value))
     assert "generic-sample static target-contract census" in rendered
     assert "20,000 B and 8,000 continuum collisions" in rendered
     assert "not a learned-model evaluation" in rendered
@@ -88,7 +88,7 @@ def test_generic_b_aggregate_preserves_static_and_unavailable_semantics(tmp_path
     assert "two Generic B training sample sizes by two network widths" in rendered
     assert "do not constitute execution approval" in rendered
     assert "Every learned" in rendered and "UNAVAILABLE" in rendered
-    assert "Latest learned full reconstruction evaluation — CR054" in rendered
+    assert "Historical reconstruction evaluation — CR054" in rendered
     assert "Channel coverage" in rendered and "256 signed retained-channel groups" in rendered
     assert "12/758" in rendered and "parton ancestry reconstruction is UNAVAILABLE" in rendered
     assert "1/256 versus 0/256" in rendered and "not full reconstruction" in rendered
@@ -170,3 +170,42 @@ def test_gb001_count_cannot_be_relabelled_as_efficiency(tmp_path):
     output.mkdir()
     with pytest.raises(ValueError, match="GB001 field allowlist"):
         generic_b.generate(root, output)
+
+
+def test_closeout_matches_paired_collision_estimates_and_protects_unknowns():
+    data = (ROOT / "docs/metrics" / generic_b.CLOSEOUT).read_bytes()
+    record = json.loads(data)
+    digest = hashlib.sha256(data).hexdigest()
+    payload, summary = generic_b.closeout(record, digest)
+    public = json.loads(payload)
+    assert public["source_sha256"] == digest
+    assert public["result"] | {"metrics": public["metrics"]} == record
+    assert data.strip() not in payload
+    assert summary["metric_download"] == {
+        "filename": generic_b.CLOSEOUT, "bytes": len(payload),
+        "sha256": hashlib.sha256(payload).hexdigest(),
+    }
+    assert record["view_order"] == ["parent", "frozen_type_control", "joint_type"]
+    metric = record["metrics"]["selected_B_f1"]
+    for category in metric.values():
+        assert all(row[:2] == [16, 0] for row in category["views"])
+    delta = sum(v["views"][2][3] - v["views"][1][3] for v in metric.values()) / 2
+    assert delta == pytest.approx(record["primary"]["nominal_paired_delta"])
+    assert record["primary"]["conditional_paired95"][1] < record["gain_margin"]
+    assert record["per_view"]["nominal_B_slots"] == 2 * record["per_view"]["processed"] == 64
+    assert record["metrics"]["H6:source_f1"]["charged"]["views"][2][:4] == [1, 15, 0, None]
+    assert all(v["unavailable"] == v["requested"] == 2000 for v in record["backgrounds"].values())
+    text = "\n".join(generic_b.render_closeout(record))
+    assert "+0.018736" in text and "0.230464" in text
+    assert "0/64" in text and "unavailable" in text
+    assert text.count("<meter ") == 3
+
+
+def test_closeout_rejects_replaced_or_unreviewed_evidence():
+    data = (ROOT / "docs/metrics" / generic_b.CLOSEOUT).read_bytes()
+    record = json.loads(data)
+    record["promotion"] = True
+    with pytest.raises(ValueError, match="payload differs"):
+        generic_b.closeout(record, hashlib.sha256(data).hexdigest())
+    with pytest.raises(ValueError, match="digest differs"):
+        generic_b.closeout(record, hashlib.sha256(json.dumps(record).encode()).hexdigest())
