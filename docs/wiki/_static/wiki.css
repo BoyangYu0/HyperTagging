@@ -39,7 +39,11 @@ div.body .status-card h3 { margin: 0 0 .75rem; padding: 0; background: none; fon
   div.sphinxsidebar { float: none; width: auto; margin: 0; }
   div.bodywrapper { margin: 0; }
   div.documentwrapper { float: none; }
-  div.body { padding: 1rem; }
+  div.body { padding: 1rem; overflow-wrap: anywhere; }
+  div.body :is(h1, h2, h3, h4, h5, h6) {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
 }
 
 .gain-chart { margin: 1.4rem 0; max-width: 46rem; font-variant-numeric: tabular-nums; }
