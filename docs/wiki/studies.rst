@@ -36,7 +36,7 @@ recursive topology or PID recovery. Full evidence and denominators remain in
 the linked reports and downloads.
 
 Dated reports and downloads
---------------------------
+---------------------------
 
 The :doc:`Phase84–85 retrospective <phase84_85>` follows the
 :doc:`accumulated review through Phase83 <previous_studies>`. Dated reports and complete downloads remain:

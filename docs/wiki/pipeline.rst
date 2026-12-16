@@ -228,7 +228,8 @@ RNG, sampling and curriculum state. Loading weights alone starts a new fit.
 5. Evaluate the selected pair on CPU
 ------------------------------------
 
-Set ``EVAL_DIR`` to a fresh directory. Set ``COHORT`` to a reserved
+Set ``PAIR_REPORT`` and ``GREEDY_REPORT`` to separate, unused JSON output
+paths in a fresh directory. Set ``COHORT`` to a reserved
 ``hypertagging-reconstruction-evaluation-cohort-v1`` validation manifest and
 ``N`` to its exact count of unique ordered event UIDs. The evaluator checks
 the count, sequence hash, validation role and sealed-test prohibition. Verify
@@ -240,13 +241,13 @@ cohort selection can reuse checkpoint validation events.
    export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
    python scripts/validate_reconstruction_checkpoint_pair.py \
      --pretraining-checkpoint "$PRE" --reconstruction-checkpoint "$RECO" \
-     --output "$EVAL_DIR/pair.json"
+     --output "$PAIR_REPORT"
    python scripts/evaluate_full_decay.py \
      --pretraining-checkpoint "$PRE" --reconstruction-checkpoint "$RECO" \
      --data "$SELECTION" --dataset-index "$INDEX" --split validation \
      --event-uid-manifest "$COHORT" --max-events "$N" --scope both \
      --truth-topology-mode checkpoint_direct --threads 2 \
-     --deterministic-algorithms --output "$EVAL_DIR/greedy.json"
+     --deterministic-algorithms --output "$GREEDY_REPORT"
 
 The pair validator checks feature and PID contracts, key coverage, shapes,
 dtypes and exact encoder tensors. Only a documented fine-tuning comparison
@@ -258,9 +259,8 @@ Strict inference removes truth PID, ancestry, stored composites, geometry,
 completeness and channel labels before any model call. Only pre-existing
 parentless roots can become daughters. In this rollout mode, persist hard
 PID for raw tracks, sum daughter four-vectors and charges, and rebuild
-source masks, PID summaries
-and features. Enforce one parent and disjoint recursive detector sources
-within each hypothesis. For instance, if two candidate mothers share the
+source masks, PID summaries and features. Enforce one parent and disjoint
+recursive detector sources within each hypothesis. For instance, if two candidate mothers share the
 same calorimeter cluster through different copies, they may compete but
 cannot coexist. Never repair a forest using truth.
 
