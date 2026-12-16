@@ -19,6 +19,10 @@ allowed_post_audit_paths:
   - docs/audits/archive/2026-08-02_6e46423_production_integrity_correction.md
   - notebooks/index.yaml
 allowed_post_audit_commits:
+  # Integrate the reviewed guidance cleanup with the published historical archive.
+  - b007a47ae394091d8f585ba947a53b23db246980
+  # December project report, technical contracts and reviewed diagnostic. No model promotion.
+  - ef9497be2baf746c80aef3fbfb83caa2ef8c03bc
   # Independently reviewed pairwise TRAIN publication; no model promotion.
   - 3384ead4459baa83ca6c8f990a7ca1a64e63c55e
   # Independently reviewed bounded HTML delivery repairs; scientific downloads unchanged.
